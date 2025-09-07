@@ -1,0 +1,137 @@
+READ ME
+
+Viikko 1 – Labra-moniste
+Java perusteet • 2 h harjoituskokonaisuus
+Tämän labran tarkoitus on tukea viikon 1 viikkotehtäväpakettia (NumberProperties, SortThree, TimesTable,
+PasswordAttempts, ArrayStats). Tee jokainen tehtävä omana metodinaan ilman käyttäjän syötteen lukua ja
+ilman tulostuksia metodin sisällä. Näin koodisi on helppo testata. Voit tehdä tehtävät erilliseen luokkaan
+(esim. LabraV1) ja lisätä main-metodin, jolla kokeilet omia testejäsi.
+
+Yleisiä vinkkejä
+• Merkkijonojen vertailu: käytä s.equals("...") tai "...".equals(s), älä ==.
+• Rivinvaihto testien mukaisesti: käytä "\n".
+• Rakenna pidemmät tekstit StringBuilder-olion avulla (nopea ja siisti).
+• Taulukon pituus: arr.length. For-each: for (int v : arr) { ... }.
+• Muista reunaehdot (tyhjä taulukko, nolla, negatiiviset luvut).
+
+Tehtävä 1. Parillisuus
+Tavoite: Tarkista luvun parillisuus ja palauta boolean.
+Ohje: Tee metodi boolean isEven(int n), joka palauttaa true jos n%2==0, muuten false.
+Esimerkkejä / testivinkkejä:
+isEven(8) → true, isEven(7) → false, isEven(0) → true
+Yhteys viikkotehtäviin: NumberProperties
+Koodipohja:
+static boolean isEven(int n){
+ // Vihje: n % 2 == 0
+ return false; // TODO
+}
+
+Tehtävä 2. Luvun merkki
+Tavoite: Palauta luvun merkki merkkijonona.
+Ohje: Tee metodi String sign(int n), joka palauttaa "positiivinen", "negatiivinen" tai "nolla".
+Esimerkkejä / testivinkkejä:
+sign(5) → "positiivinen", sign(0) → "nolla", sign(-2) → "negatiivinen"
+Yhteys viikkotehtäviin: NumberProperties
+Koodipohja:
+static String sign(int n){
+ return null; // TODO
+}
+
+Tehtävä 3. Luvun ominaisuudet (yhdistä 1 & 2)
+Tavoite: Yhdistä merkin kuvaus ja parillisuus.
+Ohje: Tee String describe(int n) → "positiivinen/negatiivinen" + "parillinen/pariton" tai "nolla".
+Esimerkkejä / testivinkkejä:
+describe(8) → "positiivinen parillinen", describe(-5) → "negatiivinen pariton", describe(0) → "nolla"
+Yhteys viikkotehtäviin: NumberProperties
+Koodipohja:
+static String describe(int n){
+ return null; // TODO
+}
+
+Tehtävä 4. Kahden luvun järjestys
+Tavoite: Muodosta nouseva esitys kahdesta luvusta.
+Ohje: Tee String order2(int a, int b) → "pienempi,suurempi". Voi käyttää Math.min/Math.max.
+Esimerkkejä / testivinkkejä:
+order2(5,2) → "2,5"; order2(3,3) → "3,3"
+Yhteys viikkotehtäviin: SortThree
+Koodipohja:
+static String order2(int a,int b){
+ return null; // TODO
+}
+
+Tehtävä 5. Kolmen luvun järjestys (ilman Arrays.sort)
+Tavoite: Löydä min, max, mid.
+Ohje: Tee String order3(int a,int b,int c) → "a,b,c" nousevasti. Vinkki: mid = (a+b+c)-min-max.
+Esimerkkejä / testivinkkejä:
+order3(5,2,9) → "2,5,9"; order3(3,7,3) → "3,3,7"; order3(3,2,1) → "1,2,3"
+Yhteys viikkotehtäviin: SortThree
+Koodipohja:
+static String order3(int a,int b,int c){
+ return null; // TODO
+}
+
+Tehtävä 6. Kertotaulun rivi
+Tavoite: Muotoile rivi täsmälleen testin vaatimalla tavalla.
+Ohje: Tee String line(int n,int i) → "n x i = tulos\n".
+Esimerkkejä / testivinkkejä:
+line(5,1) → "5 x 1 = 5\n"
+Yhteys viikkotehtäviin: TimesTable
+Koodipohja:
+static String line(int n,int i){
+ return null; // TODO
+}
+
+Tehtävä 7. Kertotaulu 1..10
+Tavoite: Rakenna 10 riviä StringBuilderilla.
+Ohje: Tee String table10(int n), joka kutsuu line(n,i) silmukassa 1..10.
+Esimerkkejä / testivinkkejä:
+table10(1) alkaa "1 x 1 = 1\n" ja päättyy "1 x 10 = 10\n"
+Yhteys viikkotehtäviin: TimesTable
+Koodipohja:
+static String table10(int n){
+ return null; // TODO
+}
+
+Tehtävä 8. Salasanan tarkistus (yksi syöte)
+Tavoite: Harjoittele merkkijonon vertailua.
+Ohje: Tee boolean check(String s) → true jos s on täsmälleen "java123".
+Muista:
+Käytä "java123".equals(s) — älä käytä == .
+Esimerkkejä / testivinkkejä:
+check("java123") → true; check("JAVA123") → false; check(null) → false
+Yhteys viikkotehtäviin: PasswordAttempts
+Koodipohja:
+static boolean check(String s){
+ return false; // TODO
+}
+
+Tehtävä 9. Salasanayritykset (kolme yritystä)
+Tavoite: Yhdistä taulukko + silmukka + ehto.
+Ohje: Tee String login(String[] tries) joka tarkistaa enintään kolme ensimmäistä yritystä.
+Muista:
+int m = Math.min(3, tries.length); vertaa: "java123".equals(tries[i])
+Esimerkkejä / testivinkkejä:
+login({"no","java123","x"}) → "Tervetuloa!"; login({"a","b"}) → "Liian monta..."; login({"no","no","no","java123"})
+→ "Liian monta..."
+Yhteys viikkotehtäviin: PasswordAttempts
+Koodipohja:
+static String login(String[] tries){
+ return null; // TODO
+}
+
+Tehtävä 10. Taulukon tilastot
+Tavoite: Iteroi läpi ja käsittele reunatapaukset.
+Ohje: Tee double average(int[] a) ja int max(int[] a). Tyhjä: 0.0 ja Integer.MIN_VALUE.
+Esimerkkejä / testivinkkejä:
+average({5,10,15}) → 10.0; max({-1,20,3,7}) → 20; average({}) → 0.0; max({}) → Integer.MIN_VALUE
+Yhteys viikkotehtäviin: ArrayStats
+Koodipohja:
+static double average(int[] a){
+ return 0.0; // TODO
+}
+static int max(int[] a){
+ return Integer.MIN_VALUE; // TODO
+}
+
+
+
